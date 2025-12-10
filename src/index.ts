@@ -12,9 +12,24 @@ export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		let ip = '';
 		try {
-			const ipResponse = await fetch('https://api.ipify.org?format=json');
-			const ipData = (await ipResponse.json()) as { ip: string };
-			ip = ipData.ip;
+			const ipResponse = await fetch('http://ip-api.com/json/');
+			const ipData = (await ipResponse.json()) as {
+				status: string;
+				country: string;
+				countryCode: string;
+				region: string;
+				regionName: string;
+				city: string;
+				zip: string;
+				lat: number;
+				lon: number;
+				timezone: string;
+				isp: string;
+				org: string;
+				as: string;
+				query: string;
+			};
+			ip = ipData.query;
 		} catch (error) {
 			ip = 'unknown';
 		}
